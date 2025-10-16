@@ -1,0 +1,21 @@
+name: mne_realtime
+channels:
+- defaults
+dependencies:
+- python
+- pip
+- numpy
+- scipy
+- matplotlib
+- pyqt
+- scikit-learn
+- pillow
+- pytest
+- pytest-cov
+- numpydoc
+- flake8
+- pip:
+  - https://api.github.com/repos/mne-tools/mne-python/zipball/main
+  - pydocstyle
+  - codespell
+  - pylsl>=1.12
