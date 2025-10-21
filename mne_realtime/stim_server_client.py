@@ -39,7 +39,7 @@ class _ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
         self.stim_server = stim_server
 
 
-class _TriggerHandler(socketserver.BaseRequestHandler):
+class _TriggerHandler():
     """Request handler on the server side."""
 
     def handle(self):
