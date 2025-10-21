@@ -255,23 +255,6 @@ class RtEpochs(BaseEpochs):
         new._client = client
         return new
 
-    def _getitem(self, item, reason='IGNORED', copy=True, drop_event_id=True,
-                 select_data=True, return_indices=False):
-
-        epochs, select = super(RtEpochs, self)._getitem(
-            item=item, reason=reason, copy=copy, drop_event_id=drop_event_id,
-            select_data=False, return_indices=True)
-
-        # try to be compatible with numpy indexing
-        new_queue = list()
-        for kept_idx in np.arange(len(epochs._epoch_queue), dtype=int)[select]:
-            new_queue.append(epochs._epoch_queue[kept_idx])
-        epochs._epoch_queue = new_queue
-
-        epochs._n_good = len(epochs._epoch_queue)
-
-        return epochs
-
     def start(self):
         """Start receiving epochs.
 
